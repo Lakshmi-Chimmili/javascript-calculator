@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart JS Calculator</title>
+    
+    <style>
+        body {
+            background: #e5e1e1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: Arial;
+        }
+
+        .calc {
+            background: #161716;
+            padding: 20px;
+            border-radius: 15px;
+            width: 300px;
+            box-shadow: 0 0 20px #000;
+        }
+
+        #screen {
+            width: 100%;
+            height: 60px;
+            font-size: 28px;
+            margin-bottom: 15px;
+            text-align: right;
+            padding: 10px;
+            border-radius: 8px;
+            border: none;
+            background: #eee;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        button {
+            font-size: 20px;
+            padding: 17px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            background: #333;
+            color: #fff;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #444;
+        }
+
+        .op { background: #ff9500; }
+        .op:hover { background: #ffa733; }
+        .equal { grid-column: span 4; background: #0099ff; }
+        .equal:hover { background: #33adff; }
+    </style>
+</head>
+<body>
+
+<div class="calc">
+    <input type="text" id="screen" disabled>
+
+    <div class="grid">
+        <button onclick="press('7')">7</button>
+        <button onclick="press('8')">8</button>
+        <button onclick="press('9')">9</button>
+        <button class="op" onclick="press('/')">÷</button>
+
+        <button onclick="press('4')">4</button>
+        <button onclick="press('5')">5</button>
+        <button onclick="press('6')">6</button>
+        <button class="op" onclick="press('*')">×</button>
+
+        <button onclick="press('1')">1</button>
+        <button onclick="press('2')">2</button>
+        <button onclick="press('3')">3</button>
+        <button class="op" onclick="press('-')">−</button>
+
+        <button onclick="press('0')">0</button>
+        <button onclick="press('.')">.</button>
+        <button onclick="clearScreen()">C</button>
+        <button class="op" onclick="press('+')">+</button>
+
+        <button class="equal" onclick="calculate()">=</button>
+    </div>
+</div>
+
+<script>
+    let screen = document.getElementById("screen");
+    let expression = "";
+
+    function press(value) {
+        expression += value;
+        screen.value = expression;
+    }
+
+    function clearScreen() {
+        expression = "";
+        screen.value = "";
+    }
+
+    // SMART MATH FUNCTION (NO eval)
+    function calculate() {
+        try {
+            let result = Function("return " + expression)();
+            screen.value = result;
+            expression = result;
+        } catch (error) {
+            screen.value = "Error";
+            expression = "";
+        }
+    }
+</script>
+
+</body>
+</html>
